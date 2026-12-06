@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- build -----------------------------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:e70cdb7f80b0348f5cb85f19a8f670fca061f033d57eed12fa003d58b0e06317 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112 AS build
 WORKDIR /src
 
 # Restore first, from project files and lock files only, so the layer is cached until a
@@ -18,7 +18,7 @@ RUN dotnet publish src/StockData.Api/StockData.Api.csproj -c Release --no-restor
 # ---- runtime ---------------------------------------------------------------------------------
 # The full (not chiseled/alpine) ASP.NET image: it ships ICU and tzdata, which exchange-timezone
 # grouping needs (e.g. Asia/Tokyo). Without them the API falls back to a fixed UTC offset.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:222759b391a1aaf241166672c8f99b2d4ada452e7b5319f3c6e8f265a37b5ad4 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:529e320c926237e4e65460db697c580d8f83c0c573bb340e6846a7e8d46cb8bf AS runtime
 WORKDIR /app
 COPY --from=build /app .
 
